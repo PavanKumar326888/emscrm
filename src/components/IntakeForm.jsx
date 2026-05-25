@@ -67,20 +67,25 @@ export default function IntakeForm() {
     }
   };
 
+  const inputBase =
+    'py-3 px-3 border rounded text-sm font-[inherit] transition-colors focus:outline-none focus:border-accent focus:ring-[3px] focus:ring-accent/10';
+
   return (
-    <div className="container">
-      <div className="formWrapper">
-        <h2 className="heading">New Intake Enquiry</h2>
+    <div className="min-h-screen bg-bg-app py-12 px-4">
+      <div className="bg-white rounded-lg shadow-md p-10 max-w-[600px] mx-auto">
+        <h2 className="text-[28px] text-primary mb-8 text-center font-semibold">
+          New Intake Enquiry
+        </h2>
 
         {submitted && (
-          <div className="successMessage">
+          <div className="bg-green-100 border border-green-300 text-green-800 py-4 px-4 rounded mb-5 text-center font-medium">
             ✓ Enquiry submitted successfully! Redirecting to dashboard...
           </div>
         )}
 
-        <form onSubmit={handleSubmit} className="form">
-          <div className="formGroup">
-            <label htmlFor="name" className="label">
+        <form onSubmit={handleSubmit} className="flex flex-col gap-6">
+          <div className="flex flex-col gap-2">
+            <label htmlFor="name" className="font-semibold text-primary text-sm">
               Enquiry Name *
             </label>
             <input
@@ -89,16 +94,16 @@ export default function IntakeForm() {
               name="name"
               value={formData.name}
               onChange={handleChange}
-              className={`input ${errors.name ? 'error' : ''}`}
+              className={`${inputBase} border-input-border ${errors.name ? '!border-danger' : ''}`}
               placeholder="Enter enquiry name"
             />
             {errors.name && (
-              <span className="errorMessage">{errors.name}</span>
+              <span className="text-danger text-xs font-medium">{errors.name}</span>
             )}
           </div>
 
-          <div className="formGroup">
-            <label htmlFor="description" className="label">
+          <div className="flex flex-col gap-2">
+            <label htmlFor="description" className="font-semibold text-primary text-sm">
               Enquiry Description *
             </label>
             <textarea
@@ -106,17 +111,17 @@ export default function IntakeForm() {
               name="description"
               value={formData.description}
               onChange={handleChange}
-              className={`textarea ${errors.description ? 'error' : ''}`}
+              className={`${inputBase} border-input-border resize-y min-h-[100px] ${errors.description ? '!border-danger' : ''}`}
               placeholder="Enter detailed description"
               rows="5"
             />
             {errors.description && (
-              <span className="errorMessage">{errors.description}</span>
+              <span className="text-danger text-xs font-medium">{errors.description}</span>
             )}
           </div>
 
-          <div className="formGroup">
-            <label htmlFor="date" className="label">
+          <div className="flex flex-col gap-2">
+            <label htmlFor="date" className="font-semibold text-primary text-sm">
               Date *
             </label>
             <input
@@ -125,15 +130,15 @@ export default function IntakeForm() {
               name="date"
               value={formData.date}
               onChange={handleChange}
-              className={`input ${errors.date ? 'error' : ''}`}
+              className={`${inputBase} border-input-border ${errors.date ? '!border-danger' : ''}`}
             />
             {errors.date && (
-              <span className="errorMessage">{errors.date}</span>
+              <span className="text-danger text-xs font-medium">{errors.date}</span>
             )}
           </div>
 
-          <div className="formGroup">
-            <label htmlFor="notes" className="label">
+          <div className="flex flex-col gap-2">
+            <label htmlFor="notes" className="font-semibold text-primary text-sm">
               Notes
             </label>
             <textarea
@@ -141,19 +146,22 @@ export default function IntakeForm() {
               name="notes"
               value={formData.notes}
               onChange={handleChange}
-              className="textarea"
+              className={`${inputBase} border-input-border resize-y min-h-[100px]`}
               placeholder="Add any additional notes"
               rows="3"
             />
           </div>
 
-          <div className="buttonGroup">
-            <button type="submit" className="submitBtn">
+          <div className="flex gap-4 justify-center mt-2.5 flex-wrap">
+            <button
+              type="submit"
+              className="py-3 px-8 text-base font-semibold border-none rounded cursor-pointer bg-success text-white hover:bg-[#229954] hover:-translate-y-0.5 hover:shadow-[0_4px_12px_rgba(39,174,96,0.3)] transition-all"
+            >
               Submit Enquiry
             </button>
             <button
               type="button"
-              className="cancelBtn"
+              className="py-3 px-8 text-base font-semibold border-none rounded cursor-pointer bg-[#95a5a6] text-white hover:bg-text-muted transition-all"
               onClick={() => navigate('/')}
             >
               Cancel
